@@ -53,9 +53,14 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
+                        // Only authentication endpoints and H2 console are public
                         .requestMatchers("/api/auth/**", "/h2-console/**").permitAll()
+
+                        // Admin endpoints restricted to ADMIN role
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
-                        .anyRequest().authenticated()
+
+                        // All other API endpoints now require authentication
+                        .requestMatchers("/api/**").authenticated()
                 )
                 .headers(h -> h.frameOptions(f -> f.disable()))
                 .exceptionHandling(ex -> ex

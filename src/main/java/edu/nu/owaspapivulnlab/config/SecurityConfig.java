@@ -27,6 +27,7 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.access.AccessDeniedHandler;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.web.filter.OncePerRequestFilter;
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
 
 import java.io.IOException;
 import java.util.Collections;
@@ -70,6 +71,17 @@ public class SecurityConfig {
                 .addFilterBefore(new JwtAuthFilter(jwtService), UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
+    }
+
+    // ✅ Register the Rate Limiting Filter
+    @Bean
+    public FilterRegistrationBean<RateLimitFilter> rateLimitFilter() {
+        RateLimitFilter filter = new RateLimitFilter(); // create instance manually
+        FilterRegistrationBean<RateLimitFilter> registration = new FilterRegistrationBean<>();
+        registration.setFilter(filter);
+        registration.addUrlPatterns("/api/auth/login", "/api/auth/signup"); // rate limit these sensitive endpoints
+        registration.setOrder(1); // ensure it runs early
+        return registration;
     }
 
     // Handles missing/invalid token (401)

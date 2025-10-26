@@ -73,7 +73,7 @@ public class SecurityConfig {
         return http.build();
     }
 
-    // ✅ Register the Rate Limiting Filter
+    // Register the Rate Limiting Filter
     @Bean
     public FilterRegistrationBean<RateLimitFilter> rateLimitFilter() {
         RateLimitFilter filter = new RateLimitFilter(); // create instance manually

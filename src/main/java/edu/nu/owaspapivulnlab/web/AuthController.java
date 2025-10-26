@@ -1,5 +1,6 @@
 package edu.nu.owaspapivulnlab.web;
 
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -7,6 +8,8 @@ import org.springframework.web.bind.annotation.*;
 import edu.nu.owaspapivulnlab.model.AppUser;
 import edu.nu.owaspapivulnlab.repo.AppUserRepository;
 import edu.nu.owaspapivulnlab.service.JwtService;
+import edu.nu.owaspapivulnlab.dto.UserRequestDto;
+import edu.nu.owaspapivulnlab.dto.UserResponseDto;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -44,31 +47,6 @@ public class AuthController {
         public void setPassword(String password) { this.password = password; }
     }
 
-    public static class SignupReq {
-        @NotBlank
-        private String username;
-        @NotBlank
-        private String password;
-        @NotBlank
-        private String email;
-
-        public SignupReq() {}
-
-        public SignupReq(String username, String password, String email) {
-            this.username = username;
-            this.password = password;
-            this.email = email;
-        }
-
-        public String username() { return username; }
-        public String password() { return password; }
-        public String email() { return email; }
-
-        public void setUsername(String username) { this.username = username; }
-        public void setPassword(String password) { this.password = password; }
-        public void setEmail(String email) { this.email = email; }
-    }
-
     public static class TokenRes {
         private String token;
 
@@ -99,30 +77,37 @@ public class AuthController {
     }
 
     @PostMapping("/signup")
-    public ResponseEntity<?> signup(@RequestBody SignupReq req) {
+    public ResponseEntity<?> signup(@Valid @RequestBody UserRequestDto request) {
         // Check if username already exists
-        if (users.findByUsername(req.username()).isPresent()) {
+        if (users.findByUsername(request.getUsername()).isPresent()) {
             Map<String, String> error = new HashMap<>();
             error.put("error", "username already exists");
             return ResponseEntity.status(400).body(error);
         }
 
         // Hash password with BCrypt
-        String hashedPassword = passwordEncoder.encode(req.password());
+        String hashedPassword = passwordEncoder.encode(request.getPassword());
         
-        // Create new user with hashed password
+        // Create new user with hashed password - role and isAdmin set to safe defaults
         AppUser newUser = AppUser.builder()
-                .username(req.username())
+                .username(request.getUsername())
                 .password(hashedPassword)
-                .email(req.email())
-                .role("USER")
-                .isAdmin(false)
+                .email(request.getEmail())
+                .role("USER")  // Safe default
+                .isAdmin(false)  // Safe default
                 .build();
         
-        users.save(newUser);
+        AppUser savedUser = users.save(newUser);
         
-        Map<String, String> success = new HashMap<>();
+        // Return user info without sensitive data
+        UserResponseDto response = new UserResponseDto();
+        response.setId(savedUser.getId());
+        response.setUsername(savedUser.getUsername());
+        response.setEmail(savedUser.getEmail());
+        
+        Map<String, Object> success = new HashMap<>();
         success.put("message", "User created successfully");
+        success.put("user", response);
         return ResponseEntity.ok(success);
     }
 }

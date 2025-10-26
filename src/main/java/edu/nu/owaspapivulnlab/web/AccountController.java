@@ -1,5 +1,6 @@
 package edu.nu.owaspapivulnlab.web;
 
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
@@ -8,6 +9,7 @@ import edu.nu.owaspapivulnlab.model.Account;
 import edu.nu.owaspapivulnlab.model.AppUser;
 import edu.nu.owaspapivulnlab.repo.AccountRepository;
 import edu.nu.owaspapivulnlab.repo.AppUserRepository;
+import edu.nu.owaspapivulnlab.dto.TransferRequestDto;
 
 import java.util.Collections;
 import java.util.HashMap;
@@ -41,33 +43,11 @@ public class AccountController {
         return ResponseEntity.ok(account.getBalance());
     }
 
-    // FIXED + IMPROVED: Ownership Enforcement + Input Validation + Overdraft protection
+    // FIXED + IMPROVED: Ownership Enforcement + Input Validation + Overdraft protection + DTO usage
     @PostMapping("/{id}/transfer")
     public ResponseEntity<?> transfer(@PathVariable("id") Long id,
-                                      @RequestParam(required = true) Double amount,
+                                      @Valid @RequestBody TransferRequestDto request,
                                       Authentication auth) {
-        if (amount == null) {
-            Map<String, String> err = new HashMap<>();
-            err.put("error", "amount_required");
-            err.put("message", "Transfer amount is required");
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(err);
-        }
-
-        if (amount <= 0.0) {
-            Map<String, String> err = new HashMap<>();
-            err.put("error", "invalid_amount");
-            err.put("message", "Transfer amount must be greater than 0");
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(err);
-        }
-
-        double maxAllowed = 10_000_000.0;
-        if (amount > maxAllowed) {
-            Map<String, String> err = new HashMap<>();
-            err.put("error", "amount_too_large");
-            err.put("message", "Transfer amount exceeds allowed maximum");
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(err);
-        }
-
         Account account = accounts.findById(id)
                 .orElseThrow(() -> new RuntimeException("Account not found"));
         AppUser requester = users.findByUsername(auth.getName())
@@ -78,14 +58,14 @@ public class AccountController {
                     .body("Access denied: this is not your account");
         }
 
-        if (amount > account.getBalance()) {
+        if (request.getAmount() > account.getBalance()) {
             Map<String, String> err = new HashMap<>();
             err.put("error", "insufficient_funds");
             err.put("message", "Insufficient balance");
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(err);
         }
 
-        account.setBalance(account.getBalance() - amount);
+        account.setBalance(account.getBalance() - request.getAmount());
         accounts.save(account);
 
         Map<String, Object> response = new HashMap<>();

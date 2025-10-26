@@ -332,3 +332,136 @@ This generated password is for development use only. Your security configuration
 2025-10-26T06:28:21.009+05:00  INFO 20336 --- [main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
 2025-10-26T06:28:21.923+05:00  INFO 20336 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
 2025-10-26T06:28:21.938+05:00  INFO 20336 --- [main] e.n.o.OwaspApiVulnLabApplication         : Started OwaspApiVulnLabApplication in 10.194 seconds (process running for 11.09)
+2025-10-26T06:42:13.429+05:00  INFO 25212 --- [main] e.n.o.OwaspApiVulnLabApplication         : Starting OwaspApiVulnLabApplication using Java 21.0.8 with PID 25212 (C:\Users\HP\Downloads\owasp-api-vuln-lab-assignment-03\owasp-api-vuln-lab-assignment-03\owasp-api-vuln-lab\target\classes started by HP in C:\Users\HP\Downloads\owasp-api-vuln-lab-assignment-03\owasp-api-vuln-lab-assignment-03\owasp-api-vuln-lab)
+2025-10-26T06:42:13.433+05:00  INFO 25212 --- [main] e.n.o.OwaspApiVulnLabApplication         : No active profile set, falling back to 1 default profile: "default"
+2025-10-26T06:42:14.759+05:00  INFO 25212 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-10-26T06:42:14.947+05:00  INFO 25212 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 164 ms. Found 2 JPA repository interfaces.
+2025-10-26T06:42:16.398+05:00  INFO 25212 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2025-10-26T06:42:16.449+05:00  INFO 25212 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-10-26T06:42:16.451+05:00  INFO 25212 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.30]
+2025-10-26T06:42:16.622+05:00  INFO 25212 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2025-10-26T06:42:16.624+05:00  INFO 25212 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 3087 ms
+2025-10-26T06:42:16.771+05:00  INFO 25212 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2025-10-26T06:42:17.253+05:00  INFO 25212 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:apilab user=SA
+2025-10-26T06:42:17.259+05:00  INFO 25212 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2025-10-26T06:42:17.292+05:00  INFO 25212 --- [main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:apilab'
+2025-10-26T06:42:17.584+05:00  INFO 25212 --- [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-10-26T06:42:17.690+05:00  INFO 25212 --- [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2025-10-26T06:42:17.750+05:00  INFO 25212 --- [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-10-26T06:42:18.333+05:00  INFO 25212 --- [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-10-26T06:42:20.406+05:00  INFO 25212 --- [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-10-26T06:42:20.566+05:00  INFO 25212 --- [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-10-26T06:42:21.114+05:00  INFO 25212 --- [main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2025-10-26T06:42:22.007+05:00  WARN 25212 --- [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-10-26T06:42:22.046+05:00  WARN 25212 --- [main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: 00dfedaf-926c-46dd-bc0d-8f55ce5ba564
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2025-10-26T06:42:22.062+05:00  INFO 25212 --- [main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-10-26T06:42:22.887+05:00  INFO 25212 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2025-10-26T06:42:22.917+05:00  INFO 25212 --- [main] e.n.o.OwaspApiVulnLabApplication         : Started OwaspApiVulnLabApplication in 10.918 seconds (process running for 11.951)
+2025-10-26T15:45:44.220+05:00  INFO 33632 --- [main] e.n.o.OwaspApiVulnLabApplication         : Starting OwaspApiVulnLabApplication using Java 25 with PID 33632 (/Users/lailatariq/Downloads/owasp-api-vuln-lab-assignment-03/owasp-api-vuln-lab-assignment-03/owasp-api-vuln-lab/target/classes started by lailatariq in /Users/lailatariq/Downloads/owasp-api-vuln-lab-assignment-03/owasp-api-vuln-lab-assignment-03/owasp-api-vuln-lab)
+2025-10-26T15:45:44.223+05:00  INFO 33632 --- [main] e.n.o.OwaspApiVulnLabApplication         : No active profile set, falling back to 1 default profile: "default"
+2025-10-26T15:45:45.901+05:00  INFO 33632 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-10-26T15:45:46.068+05:00  INFO 33632 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 151 ms. Found 2 JPA repository interfaces.
+2025-10-26T15:45:47.339+05:00  INFO 33632 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2025-10-26T15:45:47.388+05:00  INFO 33632 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-10-26T15:45:47.389+05:00  INFO 33632 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.30]
+2025-10-26T15:45:47.505+05:00  INFO 33632 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2025-10-26T15:45:47.506+05:00  INFO 33632 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 3196 ms
+2025-10-26T15:45:47.571+05:00  INFO 33632 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2025-10-26T15:45:47.936+05:00  INFO 33632 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:apilab user=SA
+2025-10-26T15:45:47.978+05:00  INFO 33632 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2025-10-26T15:45:48.011+05:00  INFO 33632 --- [main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:apilab'
+2025-10-26T15:45:48.230+05:00  INFO 33632 --- [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-10-26T15:45:48.345+05:00  INFO 33632 --- [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2025-10-26T15:45:48.409+05:00  INFO 33632 --- [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-10-26T15:45:48.972+05:00  INFO 33632 --- [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-10-26T15:45:51.161+05:00  INFO 33632 --- [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-10-26T15:45:51.618+05:00  INFO 33632 --- [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-10-26T15:45:52.477+05:00  INFO 33632 --- [main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2025-10-26T15:45:53.546+05:00  WARN 33632 --- [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-10-26T15:45:53.584+05:00  WARN 33632 --- [main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: 39168751-9fb1-4531-8ee2-51bc97a9018b
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2025-10-26T15:45:53.605+05:00  INFO 33632 --- [main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-10-26T15:45:55.903+05:00  INFO 33632 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2025-10-26T15:45:56.020+05:00  INFO 33632 --- [main] e.n.o.OwaspApiVulnLabApplication         : Started OwaspApiVulnLabApplication in 12.694 seconds (process running for 13.372)
+2025-10-26T15:52:13.682+05:00  INFO 33632 --- [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-10-26T15:52:13.733+05:00  INFO 33632 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2025-10-26T15:52:13.849+05:00  INFO 33632 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2025-10-26T15:55:02.964+05:00  INFO 34046 --- [main] e.n.o.OwaspApiVulnLabApplication         : Starting OwaspApiVulnLabApplication using Java 25 with PID 34046 (/Users/lailatariq/Downloads/owasp-api-vuln-lab-assignment-03/owasp-api-vuln-lab-assignment-03/owasp-api-vuln-lab/target/classes started by lailatariq in /Users/lailatariq/Downloads/owasp-api-vuln-lab-assignment-03/owasp-api-vuln-lab-assignment-03/owasp-api-vuln-lab)
+2025-10-26T15:55:02.967+05:00  INFO 34046 --- [main] e.n.o.OwaspApiVulnLabApplication         : No active profile set, falling back to 1 default profile: "default"
+2025-10-26T15:55:04.317+05:00  INFO 34046 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-10-26T15:55:04.429+05:00  INFO 34046 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 98 ms. Found 2 JPA repository interfaces.
+2025-10-26T15:55:05.365+05:00  INFO 34046 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2025-10-26T15:55:05.420+05:00  INFO 34046 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-10-26T15:55:05.421+05:00  INFO 34046 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.30]
+2025-10-26T15:55:05.543+05:00  INFO 34046 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2025-10-26T15:55:05.544+05:00  INFO 34046 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2485 ms
+2025-10-26T15:55:05.624+05:00  INFO 34046 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2025-10-26T15:55:05.964+05:00  INFO 34046 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:apilab user=SA
+2025-10-26T15:55:05.967+05:00  INFO 34046 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2025-10-26T15:55:06.015+05:00  INFO 34046 --- [main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:apilab'
+2025-10-26T15:55:06.210+05:00  INFO 34046 --- [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-10-26T15:55:06.341+05:00  INFO 34046 --- [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2025-10-26T15:55:06.404+05:00  INFO 34046 --- [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-10-26T15:55:07.024+05:00  INFO 34046 --- [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-10-26T15:55:08.364+05:00  INFO 34046 --- [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-10-26T15:55:08.453+05:00  INFO 34046 --- [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-10-26T15:55:08.922+05:00  INFO 34046 --- [main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2025-10-26T15:55:09.382+05:00  WARN 34046 --- [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-10-26T15:55:09.411+05:00  WARN 34046 --- [main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: 634045e6-6705-47d4-b9be-e1afe19c60ca
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2025-10-26T15:55:09.423+05:00  INFO 34046 --- [main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-10-26T15:55:10.331+05:00  INFO 34046 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2025-10-26T15:55:10.347+05:00  INFO 34046 --- [main] e.n.o.OwaspApiVulnLabApplication         : Started OwaspApiVulnLabApplication in 8.208 seconds (process running for 8.741)
+2025-10-26T16:02:27.385+05:00  INFO 34046 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-10-26T16:02:27.391+05:00  INFO 34046 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2025-10-26T16:02:27.419+05:00  INFO 34046 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 28 ms
+2025-10-26T16:02:55.813+05:00  WARN 34046 --- [http-nio-8080-exec-2] e.n.o.config.SecurityConfig              : Unauthorized request: /api/users
+2025-10-26T16:03:46.048+05:00  INFO 35357 --- [main] e.n.o.ValidationSecurityTests            : Starting ValidationSecurityTests using Java 25 with PID 35357 (started by lailatariq in /Users/lailatariq/Downloads/owasp-api-vuln-lab-assignment-03/owasp-api-vuln-lab-assignment-03/owasp-api-vuln-lab)
+2025-10-26T16:03:46.055+05:00  INFO 35357 --- [main] e.n.o.ValidationSecurityTests            : No active profile set, falling back to 1 default profile: "default"
+2025-10-26T16:03:47.799+05:00  INFO 35357 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-10-26T16:03:47.940+05:00  INFO 35357 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 126 ms. Found 2 JPA repository interfaces.
+2025-10-26T16:03:48.972+05:00  INFO 35357 --- [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-10-26T16:03:49.077+05:00  INFO 35357 --- [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2025-10-26T16:03:49.141+05:00  INFO 35357 --- [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-10-26T16:03:49.645+05:00  INFO 35357 --- [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-10-26T16:03:49.690+05:00  INFO 35357 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2025-10-26T16:03:49.964+05:00  INFO 35357 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:apilab user=SA
+2025-10-26T16:03:49.966+05:00  INFO 35357 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2025-10-26T16:03:51.285+05:00  INFO 35357 --- [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-10-26T16:03:51.367+05:00  INFO 35357 --- [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-10-26T16:03:51.909+05:00  INFO 35357 --- [main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2025-10-26T16:03:52.463+05:00  WARN 35357 --- [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-10-26T16:03:52.493+05:00  WARN 35357 --- [main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: 977258ac-54e8-49f1-adb2-6fbea28ba125
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2025-10-26T16:03:52.505+05:00  INFO 35357 --- [main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-10-26T16:03:53.718+05:00  INFO 35357 --- [main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:apilab'
+2025-10-26T16:03:53.825+05:00  INFO 35357 --- [main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2025-10-26T16:03:53.825+05:00  INFO 35357 --- [main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2025-10-26T16:03:53.827+05:00  INFO 35357 --- [main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2025-10-26T16:03:53.861+05:00  INFO 35357 --- [main] e.n.o.ValidationSecurityTests            : Started ValidationSecurityTests in 8.357 seconds (process running for 10.042)
+2025-10-26T16:03:56.135+05:00  WARN 35357 --- [main] e.n.o.config.SecurityConfig              : Unauthorized request: /api/users
+2025-10-26T16:03:56.342+05:00  INFO 35357 --- [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-10-26T16:03:56.352+05:00  INFO 35357 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2025-10-26T16:03:56.356+05:00  INFO 35357 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2025-10-26T16:08:53.081+05:00  WARN 34046 --- [http-nio-8080-exec-4] e.n.o.config.SecurityConfig              : Unauthorized request: /api/users
+2025-10-26T16:09:46.061+05:00  WARN 34046 --- [http-nio-8080-exec-5] e.n.o.config.SecurityConfig              : Unauthorized request: /api/users
+2025-10-26T16:11:09.495+05:00  WARN 34046 --- [http-nio-8080-exec-9] e.n.o.config.SecurityConfig              : Invalid JWT: JWT strings must contain exactly 2 period characters. Found: 0
+2025-10-26T16:11:09.588+05:00  WARN 34046 --- [http-nio-8080-exec-1] e.n.o.config.SecurityConfig              : Invalid JWT: JWT strings must contain exactly 2 period characters. Found: 0
+2025-10-26T16:19:32.988+05:00  WARN 34046 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=55s987ms).

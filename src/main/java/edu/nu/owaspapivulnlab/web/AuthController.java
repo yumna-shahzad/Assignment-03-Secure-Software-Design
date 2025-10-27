@@ -1,11 +1,15 @@
 package edu.nu.owaspapivulnlab.web;
 
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 import edu.nu.owaspapivulnlab.model.AppUser;
 import edu.nu.owaspapivulnlab.repo.AppUserRepository;
 import edu.nu.owaspapivulnlab.service.JwtService;
+import edu.nu.owaspapivulnlab.dto.UserRequestDto;
+import edu.nu.owaspapivulnlab.dto.UserResponseDto;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -15,10 +19,12 @@ import java.util.Map;
 public class AuthController {
     private final AppUserRepository users;
     private final JwtService jwt;
+    private final PasswordEncoder passwordEncoder;
 
-    public AuthController(AppUserRepository users, JwtService jwt) {
+    public AuthController(AppUserRepository users, JwtService jwt, PasswordEncoder passwordEncoder) {
         this.users = users;
         this.jwt = jwt;
+        this.passwordEncoder = passwordEncoder;
     }
 
     public static class LoginReq {
@@ -56,17 +62,52 @@ public class AuthController {
 
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody LoginReq req) {
-        // VULNERABILITY(API2: Broken Authentication): plaintext password check, no lockout/rate limit/MFA
+        // FIXED: Now using BCrypt for secure password verification
         AppUser user = users.findByUsername(req.username()).orElse(null);
-        if (user != null && user.getPassword().equals(req.password())) {
+        if (user != null && passwordEncoder.matches(req.password(), user.getPassword())) {
             Map<String, Object> claims = new HashMap<>();
             claims.put("role", user.getRole());
-            claims.put("isAdmin", user.isAdmin()); // VULN: trusts client-side role later
+            claims.put("isAdmin", user.isAdmin());
             String token = jwt.issue(user.getUsername(), claims);
             return ResponseEntity.ok(new TokenRes(token));
         }
         Map<String, String> error = new HashMap<>();
         error.put("error", "invalid credentials");
         return ResponseEntity.status(401).body(error);
+    }
+
+    @PostMapping("/signup")
+    public ResponseEntity<?> signup(@Valid @RequestBody UserRequestDto request) {
+        // Check if username already exists
+        if (users.findByUsername(request.getUsername()).isPresent()) {
+            Map<String, String> error = new HashMap<>();
+            error.put("error", "username already exists");
+            return ResponseEntity.status(400).body(error);
+        }
+
+        // Hash password with BCrypt
+        String hashedPassword = passwordEncoder.encode(request.getPassword());
+        
+        // Create new user with hashed password - role and isAdmin set to safe defaults
+        AppUser newUser = AppUser.builder()
+                .username(request.getUsername())
+                .password(hashedPassword)
+                .email(request.getEmail())
+                .role("USER")  // Safe default
+                .isAdmin(false)  // Safe default
+                .build();
+        
+        AppUser savedUser = users.save(newUser);
+        
+        // Return user info without sensitive data
+        UserResponseDto response = new UserResponseDto();
+        response.setId(savedUser.getId());
+        response.setUsername(savedUser.getUsername());
+        response.setEmail(savedUser.getEmail());
+        
+        Map<String, Object> success = new HashMap<>();
+        success.put("message", "User created successfully");
+        success.put("user", response);
+        return ResponseEntity.ok(success);
     }
 }
